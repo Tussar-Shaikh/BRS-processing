@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Talukder Bakery Factory — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:       #A0522D;
+      --brown-dark:  #7B3F1E;
+      --brown-light: #F5EDE3;
+      --cream:       #FDF8F2;
+      --text:        #1C1208;
+      --text-muted:  #7A6652;
+      --border:      #E0CEB8;
+      --white:       #FFFFFF;
+      --danger:      #C0392B;
+      --success:     #2E7D52;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--brown-dark);
+      color: #f5e6d3;
+      text-align: center;
+      padding: 8px 1rem;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    /* ── HERO HEADER ── */
+    .hero {
+      background: var(--brown);
+      padding: 3rem 1rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,0.03) 18px,
+        rgba(255,255,255,0.03) 36px
+      );
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .factory-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      margin-bottom: 1rem;
+    }
+
+    .factory-logo svg { width: 34px; height: 34px; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 5vw, 32px);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.65);
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-top: 6px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    /* ── ROLE TABS ── */
+    .role-label {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .role-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 2rem;
+    }
+
+    .role-tab {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .role-tab:hover { color: var(--brown); }
+
+    .role-tab.active {
+      background: var(--brown);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ── LOGIN CARD ── */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(100, 60, 20, 0.08);
+      animation: slideUp 0.35s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-banner {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-banner.owner    { background: #FDF0E0; }
+    .card-banner.assistant { background: #EBF5ED; }
+    .card-banner.outlet   { background: #E8EFF8; }
+
+    .banner-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .banner-icon.owner      { background: #f5d8b0; }
+    .banner-icon.assistant  { background: #b5dfc0; }
+    .banner-icon.outlet     { background: #b3ccec; }
+
+    .banner-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .banner-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 300;
+    }
+
+    /* ── FORM ── */
+    .card-body { padding: 24px; }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input::placeholder { color: #C2B09A; }
+
+    .form-group input:focus {
+      border-color: var(--brown);
+      box-shadow: 0 0 0 3px rgba(160, 82, 45, 0.12);
+      background: var(--white);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      margin-top: 4px;
+      background: var(--brown);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-login:hover  { background: var(--brown-dark); }
+    .btn-login:active { transform: scale(0.98); }
+
+    /* ── ERROR / SUCCESS ── */
+    .alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .alert.error {
+      background: #FDECEB;
+      color: var(--danger);
+      border-left: 3px solid var(--danger);
+    }
+
+    .alert.success {
+      background: #E8F5EE;
+      color: var(--success);
+      border-left: 3px solid var(--success);
+    }
+
+    /* ── DEMO HINT ── */
+    .demo-hint {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--brown-light);
+      border-radius: 8px;
+      border-left: 3px solid var(--brown);
+    }
+
+    .demo-hint-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .demo-hint-creds {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+      line-height: 1.8;
+    }
+
+    .autofill-btn {
+      margin-top: 8px;
+      padding: 5px 14px;
+      background: transparent;
+      border: 1px solid var(--brown);
+      border-radius: 100px;
+      color: var(--brown);
+      font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .autofill-btn:hover {
+      background: var(--brown);
+      color: #fff;
+    }
+
+    /* ── SUCCESS PANEL (replaces form after login) ── */
+    .success-panel {
+      padding: 32px 24px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-panel .check {
+      width: 52px;
+      height: 52px;
+      background: #E8F5EE;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .success-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .success-panel p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-dashboard {
+      padding: 11px 28px;
+      border: 1.5px solid var(--brown);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-dashboard:hover { background: var(--brown); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .role-tabs { flex-direction: column; }
+      .role-tab { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">Talukder Bakery Factory &mdash; Internal System</div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="factory-logo">
+        <!-- Bread/bakery icon -->
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 30 C8 20 16 14 24 14 C32 14 40 20 40 30 L40 36 C40 37.1 39.1 38 38 38 L10 38 C8.9 38 8 37.1 8 36 Z" fill="white" opacity="0.9"/>
+          <ellipse cx="24" cy="14" rx="10" ry="5" fill="white" opacity="0.6"/>
+          <path d="M16 38 L16 40 M24 38 L24 40 M32 38 L32 40" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Talukder Bakery Factory</h1>
+      <p>Requisition Management System</p>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="role-label">Select Your Role</div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" data-role="owner"     onclick="switchRole(this,'owner')">Owner</button>
+      <button class="role-tab"        data-role="assistant" onclick="switchRole(this,'assistant')">Bakery Assistant</button>
+      <button class="role-tab"        data-role="outlet"    onclick="switchRole(this,'outlet')">Outlet Manager</button>
+    </div>
+
+    <div class="card" id="loginCard">
+      <!-- Banner -->
+      <div class="card-banner owner" id="cardBanner">
+        <div class="banner-icon owner" id="bannerIcon">
+          <!-- Icon injected by JS -->
+        </div>
+        <div class="banner-text">
+          <h3 id="cardTitle">Owner Login</h3>
+          <p  id="cardDesc">Full access — dashboard &amp; monitoring</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="card-body" id="cardBody">
+        <div id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text"     id="username" placeholder="Enter your username" autocomplete="username"/>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password"
+                   autocomplete="current-password"
+                   onkeydown="if(event.key==='Enter') doLogin()"/>
+          </div>
+
+          <button class="btn-login" onclick="doLogin()">Sign In</button>
+
+          <div class="alert error"   id="errorAlert">Incorrect username or password. Please try again.</div>
+          <div class="alert success" id="successAlert"></div>
+
+          <div class="demo-hint">
+            <div class="demo-hint-title">Demo Credentials</div>
+            <div class="demo-hint-creds" id="demoCreds">
+              Username: owner<br>Password: owner123
+            </div>
+            <button class="autofill-btn" onclick="autofill()">Autofill →</button>
+          </div>
+        </div>
+
+        <!-- Success panel -->
+        <div class="success-panel" id="successPanel">
+          <div class="check">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12l5 5L19 7" stroke="#2E7D52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 id="successName">Welcome back!</h3>
+          <p  id="successMsg">Loading your dashboard&hellip;</p>
+          <button class="btn-dashboard" id="dashboardBtn">Go to Dashboard →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 Talukder Bakery Factory &mdash; All rights reserved</footer>
+
+  <script>
+    // ─── Role Configuration ───────────────────────────────────────────────────
+    const ROLES = {
+      owner: {
+        title:         'Owner Login',
+        desc:          'Full access — dashboard & monitoring',
+        bannerClass:   'owner',
+        iconClass:     'owner',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                 <path d="M12 2l2.4 4.8L20 8l-4 3.9 1 5.6L12 15l-5 2.5 1-5.6L4 8l5.6-.2z"
+                       stroke="#A0522D" stroke-width="1.6" stroke-linejoin="round"/>
+               </svg>`,
+        creds:         { user: 'owner',     pass: 'owner123'  },
+        successName:   'Welcome, Owner',
+        successMsg:    'Redirecting to your monitoring dashboard…',
+        dashboardPage: 'owner-dashboard.html',
+        dashLabel:     'Owner Dashboard',
+      },
+      assistant: {
+        title:         'Bakery Assistant Login',
+        desc:          'View & process requisition requests',
+        bannerClass:   'assistant',
+        iconClass:     'assistant',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                 <rect x="5" y="3" width="14" height="18" rx="2" stroke="#2E7D52" stroke-width="1.6"/>
+                 <path d="M9 8h6M9 12h6M9 16h4" stroke="#2E7D52" stroke-width="1.6" stroke-linecap="round"/>
+               </svg>`,
+        creds:         { user: 'assistant', pass: 'assist123' },
+        successName:   'Welcome, Assistant',
+        successMsg:    'Loading the requisition queue…',
+        dashboardPage: 'assistant-dashboard.html',
+        dashLabel:     'Requisition Queue',
+      },
+      outlet: {
+        title:         'Outlet Manager Login',
+        desc:          'Submit & track your requisitions',
+        bannerClass:   'outlet',
+        iconClass:     'outlet',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                 <path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                       stroke="#1A52A8" stroke-width="1.6"/>
+                 <path d="M9 21V12h6v9" stroke="#1A52A8" stroke-width="1.6"/>
+               </svg>`,
+        creds:         { user: 'outlet',    pass: 'outlet123' },
+        successName:   'Welcome, Manager',
+        successMsg:    'Loading your outlet portal…',
+        dashboardPage: 'outlet-dashboard.html',
+        dashLabel:     'Outlet Portal',
+      }
+    };
+
+    let currentRole = 'owner';
+
+    // ─── Switch Role Tab ──────────────────────────────────────────────────────
+    function switchRole(btn, role) {
+      currentRole = role;
+      const r = ROLES[role];
+
+      // Update tab states
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Update card banner
+      const banner = document.getElementById('cardBanner');
+      banner.className = 'card-banner ' + r.bannerClass;
+
+      const icon = document.getElementById('bannerIcon');
+      icon.className = 'banner-icon ' + r.iconClass;
+      icon.innerHTML = r.icon;
+
+      document.getElementById('cardTitle').textContent = r.title;
+      document.getElementById('cardDesc').textContent  = r.desc;
+
+      // Update demo credentials
+      document.getElementById('demoCreds').innerHTML =
+        `Username: ${r.creds.user}<br>Password: ${r.creds.pass}`;
+
+      // Reset form
+      document.getElementById('username').value    = '';
+      document.getElementById('password').value    = '';
+      document.getElementById('errorAlert').style.display   = 'none';
+      document.getElementById('successAlert').style.display = 'none';
+      document.getElementById('loginForm').style.display    = 'block';
+      document.getElementById('successPanel').style.display = 'none';
+    }
+
+    // Initialize icon on load
+    (function init() {
+      const r = ROLES['owner'];
+      document.getElementById('bannerIcon').innerHTML = r.icon;
+    })();
+
+    // ─── Autofill Demo Credentials ────────────────────────────────────────────
+    function autofill() {
+      const r = ROLES[currentRole];
+      document.getElementById('username').value = r.creds.user;
+      document.getElementById('password').value = r.creds.pass;
+      document.getElementById('errorAlert').style.display = 'none';
+    }
+
+    // ─── Login Logic ─────────────────────────────────────────────────────────
+    function doLogin() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const r    = ROLES[currentRole];
+
+      const errorEl   = document.getElementById('errorAlert');
+      const successEl = document.getElementById('successAlert');
+
+      errorEl.style.display   = 'none';
+      successEl.style.display = 'none';
+
+      if (!user || !pass) {
+        errorEl.textContent      = 'Please enter both username and password.';
+        errorEl.style.display    = 'block';
+        return;
+      }
+
+      if (user === r.creds.user && pass === r.creds.pass) {
+        // ── Authenticated ──
+        // Save session to localStorage so other pages can read it
+        localStorage.setItem('tbf_user', JSON.stringify({
+          role:     currentRole,
+          username: user,
+          name:     r.successName.replace('Welcome, ', '')
+        }));
+
+        // Show success panel
+        document.getElementById('loginForm').style.display    = 'none';
+        document.getElementById('successPanel').style.display = 'block';
+        document.getElementById('successName').textContent    = r.successName;
+        document.getElementById('successMsg').textContent     = r.successMsg;
+
+        const dashBtn = document.getElementById('dashboardBtn');
+        dashBtn.textContent = `Go to ${r.dashLabel} →`;
+        dashBtn.onclick = () => window.location.href = r.dashboardPage;
+
+        // Auto-redirect after 2.5 seconds
+        setTimeout(() => window.location.href = r.dashboardPage, 2500);
+
+      } else {
+        errorEl.textContent   = 'Incorrect username or password. Please try again.';
+        errorEl.style.display = 'block';
+        document.getElementById('password').value = '';
+        document.getElementById('password').focus();
+      }
+    }
+  </script>
+</body>
+</html>
